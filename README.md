@@ -13,6 +13,7 @@
 | Yassin Konsowa | 16005812 | T1 | yassinkonsowa0-hub |
 | Moaz Elsebaei | 16005191 | T1 | moazelsebaei |
 | Karim Mounir | 16009056 | T7 | KMounir06 |
+| Adam Mazen | 16002123 | T6 | adammazen288-cmyk |
 
 ## 2. The idea
 
@@ -48,6 +49,7 @@ Blind Hire is a hiring platform that removes bias from the first stage of recrui
 | 3 | Apply anonymously | An applicant opens an open job and submits their skills, years of experience and an answer to each screening question | A confirmation, and the application in "My applications" with the status "pending" | An Application linked to the job and the applicant, with status pending |
 | 4 | Review, shortlist or reject | A company opens a job's applications, reads each one without the applicant's identity, and clicks Shortlist or Reject | Each application shown as "Applicant #1, #2…" with skills and answers only; after Shortlist, the applicant's name and email appear | The Application's status updated to shortlisted or rejected |
 | 5 | Edit or withdraw an application | An applicant opens one of their pending applications and edits their answers, or withdraws it | The updated application, or the application removed from "My applications" | The Application updated, or deleted on withdraw |
+| 6 | Build an anonymous profile | An applicant fills in a reusable profile with their skills, years of experience and a short bio, then edits it or deletes it whenever they want | Their profile page showing the saved details; when they apply to a job, the application form is pre-filled from the profile | A Profile linked to the applicant; updated on edit, removed on delete |
 
 ## 4. Who owns what
 
@@ -58,6 +60,7 @@ Blind Hire is a hiring platform that removes bias from the first stage of recrui
 | Yassin Konsowa | 3. Apply anonymously |
 | Moaz Elsebaei | 4. Review, shortlist or reject |
 | Karim Mounir | 5. Edit or withdraw an application |
+| Adam Mazen | 6. Build an anonymous profile |
 
 ## 5. Data model
 
@@ -96,6 +99,17 @@ const applicationSchema = new mongoose.Schema({
   yearsOfExperience: { type: Number, min: 0, default: 0 },
   answers: [{ type: String }], // one answer per question of the job, in the same order
   status: { type: String, enum: ['pending', 'shortlisted', 'rejected'], default: 'pending' },
+}, { timestamps: true });
+```
+
+### Profile
+
+```js
+const profileSchema = new mongoose.Schema({
+  applicant: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true }, // one profile per applicant
+  skills: [{ type: String }],
+  yearsOfExperience: { type: Number, min: 0, default: 0 },
+  bio: { type: String, maxlength: 500 }, // no name, photo or university, to keep the applicant anonymous
 }, { timestamps: true });
 ```
 
