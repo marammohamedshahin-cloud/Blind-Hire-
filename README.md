@@ -9,7 +9,7 @@
 | Name | Student ID | Tutorial group | GitHub username |
 |---|---|---|---|
 | Maram Shahin | 16001143 | T1 | marammohamedshahin-cloud |
-| Amr Amgad | 16002795 | T1 | amramgad22-svg |
+| Amr hassanien | 16002795 | T1 | amramgad22-svg |
 | Yassin Konsowa | 16005812 | T1 | yassinkonsowa0-hub |
 | Moaz Elsebaei | 16005191 | T1 | moazelsebaei |
 | Karim Mounir | 16009056 | T7 | KMounir06 |
