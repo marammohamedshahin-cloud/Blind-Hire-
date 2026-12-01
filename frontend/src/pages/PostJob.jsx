@@ -1,4 +1,6 @@
 
+import { apiRequest } from '../utils/api';
+
 import { useState } from "react";
 
 export default function PostJob() {
@@ -28,10 +30,8 @@ export default function PostJob() {
     };
 
     try {
-      // Connect this to the project's existing apiRequest helper.
-      // Example: await apiRequest("/jobs", "POST", jobData);
-      console.log("Job data:", jobData);
-      setMessage("Job form prepared. API connection pending.");
+     await apiRequest('/jobs', 'POST', jobData);
+     setMessage('Job posted!');
     } catch (error) {
       setMessage(error.message);
     }
