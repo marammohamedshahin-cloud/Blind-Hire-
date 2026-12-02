@@ -1,18 +1,35 @@
+
 import { Routes, Route } from 'react-router-dom';
+
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Register from './pages/Register';
 import Login from './pages/Login';
+import PostJob from './pages/PostJob';
+import ReviewApplications from './pages/ReviewApplications';
+import Apply from './pages/Apply';
 
 function App() {
   return (
     <>
       <Navbar />
+
       <main className="container">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/post-job" element={<PostJob />} />
+
+          <Route
+            path="/jobs/:jobId/apply"
+            element={<Apply />}
+          />
+
+          <Route
+            path="/review-applications/:jobId"
+            element={<ReviewApplications />}
+          />
         </Routes>
       </main>
     </>
