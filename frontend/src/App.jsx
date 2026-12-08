@@ -2,6 +2,7 @@
 import { Routes, Route } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import Register from './pages/Register';
 import Login from './pages/Login';
@@ -26,10 +27,7 @@ function App() {
             element={<Apply />}
           />
 
-          <Route
-            path="/review-applications/:jobId"
-            element={<ReviewApplications />}
-          />
+          <Route path="/review-applications/:jobId" element={<ProtectedRoute><ReviewApplications /></ProtectedRoute>} />
         </Routes>
       </main>
     </>
