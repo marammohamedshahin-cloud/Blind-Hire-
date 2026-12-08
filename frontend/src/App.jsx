@@ -12,6 +12,7 @@ import Apply from './pages/Apply';
 import MyJobs from './pages/MyJobs';
 import EditJob from './pages/EditJob';
 import MyApplications from './pages/MyApplications';
+import Jobs from './pages/Jobs';
 
 function App() {
   return (
@@ -28,10 +29,8 @@ function App() {
           <Route path="/jobs/:jobId/edit" element={<ProtectedRoute><EditJob /></ProtectedRoute>} />
           <Route path="/my-applications" element={<ProtectedRoute><MyApplications /></ProtectedRoute>} />
 
-          <Route
-            path="/jobs/:jobId/apply"
-            element={<Apply />}
-          />
+          <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
+          <Route path="/jobs/:jobId/apply" element={<ProtectedRoute><Apply /></ProtectedRoute>} />
 
           <Route path="/review-applications/:jobId" element={<ProtectedRoute><ReviewApplications /></ProtectedRoute>} />
         </Routes>
