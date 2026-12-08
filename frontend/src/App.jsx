@@ -11,6 +11,7 @@ import ReviewApplications from './pages/ReviewApplications';
 import Apply from './pages/Apply';
 import MyJobs from './pages/MyJobs';
 import EditJob from './pages/EditJob';
+import MyApplications from './pages/MyApplications';
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/post-job" element={<ProtectedRoute><PostJob /></ProtectedRoute>} />
           <Route path="/my-jobs" element={<ProtectedRoute><MyJobs /></ProtectedRoute>} />
           <Route path="/jobs/:jobId/edit" element={<ProtectedRoute><EditJob /></ProtectedRoute>} />
+          <Route path="/my-applications" element={<ProtectedRoute><MyApplications /></ProtectedRoute>} />
 
           <Route
             path="/jobs/:jobId/apply"

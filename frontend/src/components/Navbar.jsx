@@ -18,6 +18,7 @@ function Navbar() {
           <>
             {user.role === 'company' && <Link to="/post-job">Post a job</Link>}
             {user.role === 'company' && <Link to="/my-jobs">My jobs</Link>}
+            {user.role === 'applicant' && <Link to="/my-applications">My applications</Link>}
             <span className="nav-user">Hi, {user.name}</span>
             <button className="link-button" onClick={handleLogout}>Log out</button>
           </>

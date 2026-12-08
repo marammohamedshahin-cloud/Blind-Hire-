@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -10,6 +9,7 @@ const authRoutes = require('./routes/authRoutes');
 const jobRoutes = require('./routes/jobRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
+const myApplicationRoutes = require('./routes/myApplicationRoutes');
 
 const notFound = require('./middleware/notFound');
 
@@ -24,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/applications', applicationRoutes);
+app.use('/api/my-applications', myApplicationRoutes);
 
 app.use(notFound);
 

@@ -1,36 +1,104 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { apiRequest } from '../utils/api';
 
 function MyApplications() {
-  // Sample data for now; real data is loaded by 10 Dec
-  const [applications, setApplications] = useState([
-    { _id: '1', job: 'Frontend Developer', status: 'pending' },
-    { _id: '2', job: 'Data Analyst', status: 'shortlisted' },
-    { _id: '3', job: 'Backend Developer', status: 'rejected' },
-  ]);
+  const [applications, setApplications] = useState([]);
+  const [error, setError] = useState('');
+  const [editingId, setEditingId] = useState(null);
+  const [editSkills, setEditSkills] = useState('');
+  const [editAnswers, setEditAnswers] = useState([]);
 
-  const handleEdit = (id) => {
-    console.log('Edit application', id);
+  // Load my applications once, when the page opens
+  useEffect(() => {
+    apiRequest('/my-applications')
+      .then((data) => setApplications(data))
+      .catch((err) => setError(err.message));
+  }, []);
+
+  const startEdit = (application) => {
+    setEditingId(application._id);
+    setEditSkills(application.skills.join(', '));
+    setEditAnswers(application.answers);
   };
 
-  const handleWithdraw = (id) => {
-    setApplications(applications.filter((app) => app._id !== id));
+  const handleAnswerChange = (index, value) => {
+    const copy = [...editAnswers];
+    copy[index] = value;
+    setEditAnswers(copy);
+  };
+
+  const handleSave = async (applicationId) => {
+    try {
+      const data = await apiRequest(`/my-applications/${applicationId}`, 'PUT', {
+        skills: editSkills.split(',').map((s) => s.trim()).filter(Boolean),
+        answers: editAnswers,
+      });
+      setApplications(applications.map((application) =>
+        application._id === applicationId
+          ? { ...application, skills: data.skills, answers: data.answers }
+          : application
+      ));
+      setEditingId(null);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  const handleWithdraw = async (applicationId) => {
+    try {
+      await apiRequest(`/my-applications/${applicationId}`, 'DELETE');
+      setApplications(applications.filter((application) => application._id !== applicationId));
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
-    <div className="form-card">
+    <section className="form-card">
       <h2>My applications</h2>
+
+      {error && <p className="error">{error}</p>}
       {applications.length === 0 && <p>No applications yet.</p>}
-      {applications.map((app) => (
-        <div key={app._id}>
-          <h3>{app.job}</h3>
-          <p>Status: {app.status}</p>
-          <button onClick={() => handleEdit(app._id)} disabled={app.status !== 'pending'}>
-            Edit
-          </button>
-          <button onClick={() => handleWithdraw(app._id)}>Withdraw</button>
+
+      {applications.map((application) => (
+        <div key={application._id} className="list-item">
+          <h3>{application.job ? application.job.title : 'Job removed'}</h3>
+          <p>Status: {application.status}</p>
+
+          {editingId === application._id ? (
+            <div>
+              <label>Skills (comma separated)</label>
+              <input value={editSkills} onChange={(e) => setEditSkills(e.target.value)} />
+
+              {editAnswers.map((answer, i) => (
+                <div key={i}>
+                  <label>Answer {i + 1}</label>
+                  <textarea value={answer} onChange={(e) => handleAnswerChange(i, e.target.value)} />
+                </div>
+              ))}
+
+              <div className="actions">
+                <button onClick={() => handleSave(application._id)}>Save</button>
+                <button onClick={() => setEditingId(null)}>Cancel</button>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <p>Skills: {application.skills.join(', ')}</p>
+              <div className="actions">
+                <button
+                  onClick={() => startEdit(application)}
+                  disabled={application.status !== 'pending'}
+                >
+                  Edit
+                </button>
+                <button onClick={() => handleWithdraw(application._id)}>Withdraw</button>
+              </div>
+            </div>
+          )}
         </div>
       ))}
-    </div>
+    </section>
   );
 }
 
