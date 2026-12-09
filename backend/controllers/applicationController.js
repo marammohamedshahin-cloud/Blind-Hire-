@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
 const Application = require('../models/Application');
+const Job = require('../models/Job');
 
-// POST /api/applications/:jobId
-// An applicant applies to a job with only skills, experience and answers (no name, no email).
+// POST /api/applications/:jobId  (applicant)
+// Apply with only skills, experience and answers: no name, no email.
 const applyToJob = async (req, res) => {
   try {
     if (req.user.role !== 'applicant') {
@@ -12,6 +13,14 @@ const applyToJob = async (req, res) => {
     const { jobId } = req.params;
     if (!mongoose.Types.ObjectId.isValid(jobId)) {
       return res.status(400).json({ message: 'Invalid job id' });
+    }
+
+    const job = await Job.findById(jobId);
+    if (!job) {
+      return res.status(404).json({ message: 'Job not found' });
+    }
+    if (job.status !== 'open') {
+      return res.status(400).json({ message: 'This job is closed' });
     }
 
     const { skills = [], yearsOfExperience = 0, answers = [] } = req.body;
