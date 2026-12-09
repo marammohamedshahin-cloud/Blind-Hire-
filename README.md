@@ -9,7 +9,7 @@
 | Name | Student ID | Tutorial group | GitHub username |
 |---|---|---|---|
 | Maram Shahin | 16001143 | T1 | marammohamedshahin-cloud |
-| Amr hassanien | 16002795 | T1 | amramgad22-svg |
+| Amr Amgad | 16002795 | T1 | amramgad22-svg |
 | Yassin Konsowa | 16005812 | T1 | yassinkonsowa0-hub |
 | Moaz Elsebaei | 16005191 | T1 | moazelsebaei |
 | Karim Mounir | 16009056 | T7 | KMounir06 |
@@ -115,9 +115,6 @@ const profileSchema = new mongoose.Schema({
 
 ## 6. Run it locally
 
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
-
 ### Back end
 
 ```bash
@@ -133,7 +130,6 @@ The API runs on http://localhost:3000.
 |---|---|
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
 
 ### Front end
 
@@ -143,4 +139,4 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+The app runs on http://localhost:5173.
