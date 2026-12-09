@@ -24,7 +24,7 @@ function Register() {
       });
 
       saveLogin(data);
-      navigate('/');
+      navigate(data.user.role === 'company' ? '/my-jobs' : '/jobs');
     } catch (err) {
       setError(err.message);
     }
