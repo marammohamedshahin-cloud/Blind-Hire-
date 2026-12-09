@@ -1,5 +1,5 @@
 
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -15,15 +15,22 @@ import MyApplications from './pages/MyApplications';
 import Jobs from './pages/Jobs';
 
 function App() {
+  const location = useLocation();
+
+  const isPublicPage = ['/', '/login', '/register'].includes(
+    location.pathname
+  );
+
   return (
     <>
       <Navbar />
 
-      <main className="container">
+      <main className={`container ${isPublicPage ? 'public-main' : 'app-main'}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+
           <Route path="/post-job" element={<ProtectedRoute><PostJob /></ProtectedRoute>} />
           <Route path="/my-jobs" element={<ProtectedRoute><MyJobs /></ProtectedRoute>} />
           <Route path="/jobs/:jobId/edit" element={<ProtectedRoute><EditJob /></ProtectedRoute>} />
