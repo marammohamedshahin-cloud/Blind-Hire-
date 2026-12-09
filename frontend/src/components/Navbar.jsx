@@ -16,6 +16,7 @@ function Navbar() {
       <div className="nav-links">
         {user ? (
           <>
+            {user.role === 'applicant' && <Link to="/profile">Profile</Link>}
             <span className="nav-user">Hi, {user.name}</span>
             <button className="link-button" onClick={handleLogout}>Log out</button>
           </>

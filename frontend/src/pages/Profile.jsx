@@ -1,45 +1,71 @@
-import { useState } from 'react';
-// Add the same apiRequest import used in Register.jsx
+import { useEffect, useState } from 'react';
+import { apiRequest } from '../utils/api';
 
 function Profile() {
   const [skills, setSkills] = useState('');
   const [yearsOfExperience, setYearsOfExperience] = useState('');
   const [bio, setBio] = useState('');
+  const [hasProfile, setHasProfile] = useState(false);
+  const [message, setMessage] = useState('');
+
+  // Load my profile when the page opens (new users have none: that's fine)
+  useEffect(() => {
+    apiRequest('/profile')
+      .then((profile) => {
+        setSkills(profile.skills.join(', '));
+        setYearsOfExperience(profile.yearsOfExperience);
+        setBio(profile.bio || '');
+        setHasProfile(true);
+      })
+      .catch(() => setHasProfile(false));
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setMessage('');
+    const method = hasProfile ? 'PUT' : 'POST'; // create the first time, update after
 
     try {
-      await apiRequest('/profile', 'POST', {
-        skills: skills.split(',').map(skill => skill.trim()),
+      await apiRequest('/profile', method, {
+        skills: skills.split(',').map((s) => s.trim()).filter(Boolean),
         yearsOfExperience: Number(yearsOfExperience),
-        bio
+        bio,
       });
+      setHasProfile(true);
+      setMessage('Profile saved!');
+    } catch (err) {
+      setMessage(err.message);
+    }
+  };
 
-      alert('Profile saved successfully!');
-
-    } catch (error) {
-      console.error(error);
-      alert('Could not save profile.');
+  const handleDelete = async () => {
+    try {
+      await apiRequest('/profile', 'DELETE');
+      setSkills('');
+      setYearsOfExperience('');
+      setBio('');
+      setHasProfile(false);
+      setMessage('Profile deleted');
+    } catch (err) {
+      setMessage(err.message);
     }
   };
 
   return (
-    <div className="form-card">
-      <h2>Build Your Anonymous Profile</h2>
+    <section className="form-card">
+      <h2>My anonymous profile</h2>
+      <p>No name, photo or university: only what you can do.</p>
 
       <form onSubmit={handleSubmit}>
-
-        <label>Skills</label>
+        <label>Skills (comma separated)</label>
         <input
-          type="text"
-          placeholder="JavaScript, Excel, SQL"
           value={skills}
           onChange={(e) => setSkills(e.target.value)}
+          placeholder="JavaScript, Excel, SQL"
           required
         />
 
-        <label>Years of Experience</label>
+        <label>Years of experience</label>
         <input
           type="number"
           min="0"
@@ -48,20 +74,23 @@ function Profile() {
           required
         />
 
-        <label>Short Bio</label>
+        <label>Short bio (max 500 characters)</label>
         <textarea
-          placeholder="Write a short description about yourself..."
           value={bio}
+          maxLength={500}
           onChange={(e) => setBio(e.target.value)}
-          required
+          placeholder="Write a short description about yourself..."
         />
 
-        <button type="submit">
-          Save Profile
-        </button>
+        {message && <p>{message}</p>}
 
+        <button type="submit">{hasProfile ? 'Save changes' : 'Create profile'}</button>
       </form>
-    </div>
+
+      {hasProfile && (
+        <button type="button" onClick={handleDelete}>Delete profile</button>
+      )}
+    </section>
   );
 }
 
