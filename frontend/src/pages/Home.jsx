@@ -8,6 +8,7 @@ function Home() {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
+          <p id="project-name" className="hero-label">Blind Hire</p>
           <span className="hero-label">
             THE FUTURE OF FAIR RECRUITMENT
           </span>
