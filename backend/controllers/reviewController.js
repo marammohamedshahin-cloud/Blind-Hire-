@@ -29,7 +29,7 @@ const getApplicationsForJob = async (req, res) => {
 
     res.status(200).json({
       success: true,
-      job: { title: job.title, questions: job.questions },
+      job: { title: job.title, location: job.location, questions: job.questions },
       count: safeApplications.length,
       applications: safeApplications,
     });
