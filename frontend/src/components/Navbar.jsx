@@ -16,20 +16,6 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="logo">Blind Hire</Link>
-      <div className="nav-links">
-        {user ? (
-          <>
-            {user.role === 'applicant' && <Link to="/profile">Profile</Link>}
-            <span className="nav-user">Hi, {user.name}</span>
-            <button className="link-button" onClick={handleLogout}>Log out</button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">Log in</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
       <div className="navbar-inner">
         <Link to="/" className="logo">
           <span className="logo-mark">B</span>
@@ -71,6 +57,12 @@ function Navbar() {
                     className={isActive('/my-applications') ? 'nav-link active' : 'nav-link'}
                   >
                     My applications
+                  </Link>
+                  <Link
+                    to="/profile"
+                    className={isActive('/profile') ? 'nav-link active' : 'nav-link'}
+                  >
+                    Profile
                   </Link>
                 </>
               )}

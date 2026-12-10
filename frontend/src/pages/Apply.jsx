@@ -23,7 +23,17 @@ function Apply() {
         setAnswers(data.questions.map(() => ''));
       })
       .catch((err) => setError(err.message));
-  }, [jobId]);
+  
+
+      // Pre-fill skills and experience from the applicant's profile (if they have one)
+useEffect(() => {
+  apiRequest('/profile')
+    .then((profile) => {
+      setSkills(profile.skills.join(', '));
+      setYearsOfExperience(profile.yearsOfExperience);
+    })
+    .catch(() => {});
+}, []);
 
   const handleAnswerChange = (index, value) => {
     const copy = [...answers];
